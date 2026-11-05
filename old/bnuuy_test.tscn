@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://55oqr8istisd"]
+
+[ext_resource type="Script" uid="uid://b6hpbt3cyeh0b" path="res://old/bitch.gd" id="1_kwk0l"]
+[ext_resource type="Script" uid="uid://b50kvarev63op" path="res://old/bnuuy.gd" id="1_tohci"]
+[ext_resource type="Script" uid="uid://bk4okcty07ctf" path="res://old/ears.gd" id="2_10rrc"]
+[ext_resource type="Script" uid="uid://bv61jl0ww0sq4" path="res://rot_speed_debug.gd" id="3_vrsmd"]
+[ext_resource type="Texture2D" uid="uid://icgoy33lal76" path="res://icon.svg" id="5_duv68"]
+[ext_resource type="Script" uid="uid://k5wm20eyandr" path="res://old/bencher.gd" id="6_20k5k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vrsmd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10rrc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tohci"]
+size = Vector2(105, 14)
+
+[node name="BnuuyTest" type="Node2D" unique_id=676014079]
+
+[node name="Bitch" type="RigidBody2D" parent="." unique_id=1132738976]
+position = Vector2(589, 121)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_kwk0l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bitch" unique_id=2113259948]
+shape = SubResource("RectangleShape2D_vrsmd")
+
+[node name="Bnuuy" type="CharacterBody2D" parent="." unique_id=1303950304]
+position = Vector2(571, 195)
+motion_mode = 1
+script = ExtResource("1_tohci")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bnuuy" unique_id=1730281998]
+shape = SubResource("RectangleShape2D_10rrc")
+
+[node name="Ears" type="Area2D" parent="Bnuuy" unique_id=1685282189]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("2_10rrc")
+compute_koeff = 0.05
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bnuuy/Ears" unique_id=2058204505]
+position = Vector2(52, 0)
+shape = SubResource("RectangleShape2D_tohci")
+debug_color = Color(0.991239, 0.0915272, 5.7756904e-07, 0.41960785)
+
+[node name="AngleCheck" type="Timer" parent="Bnuuy/Ears" unique_id=384862055]
+wait_time = 0.05
+autostart = true
+
+[node name="Debug" type="Control" parent="." unique_id=980382714]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RotSpeedDebug" type="Label" parent="Debug" unique_id=535280339 node_paths=PackedStringArray("ears")]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Rot speed:"
+script = ExtResource("3_vrsmd")
+ears = NodePath("../../Bnuuy/Ears")
+radians = true
+
+[node name="Bencher" type="Sprite2D" parent="." unique_id=2066816603]
+position = Vector2(106, 189)
+texture = ExtResource("5_duv68")
+script = ExtResource("6_20k5k")
