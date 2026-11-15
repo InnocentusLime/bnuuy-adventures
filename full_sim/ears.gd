@@ -8,7 +8,7 @@ const ROT_INC: float = 2*PI/360.0
 
 var rot_speed: float = 0.0
 
-const ROT_ACCEL: float = 0.4
+const ROT_ACCEL: float = 0.1
 const ROT_DECEL: float = 0.8
 const ROT_LIMIT_INIT: float = 0.1
 var rot_limit: float = 0.0

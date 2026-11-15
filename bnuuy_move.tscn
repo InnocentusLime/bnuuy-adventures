@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dr6t5dykwjst7"]
+
+[ext_resource type="Script" uid="uid://bbxf8rbjc1guh" path="res://bnuuy.gd" id="1_j2elh"]
+[ext_resource type="Texture2D" uid="uid://icgoy33lal76" path="res://icon.svg" id="2_bftja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxx8x"]
+
+[node name="BnuuyRoom" type="Node2D" unique_id=818824776]
+
+[node name="Bnuuy" type="CharacterBody2D" parent="." unique_id=1077893659]
+position = Vector2(529, 314)
+script = ExtResource("1_j2elh")
+
+[node name="Ears" type="Node2D" parent="Bnuuy" unique_id=582855449]
+
+[node name="Sprite" type="Sprite2D" parent="Bnuuy/Ears" unique_id=2042501024]
+position = Vector2(80.50001, -0.5000038)
+scale = Vector2(1.2734369, 0.10156248)
+texture = ExtResource("2_bftja")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bnuuy" unique_id=1930432141]
+shape = SubResource("RectangleShape2D_cxx8x")

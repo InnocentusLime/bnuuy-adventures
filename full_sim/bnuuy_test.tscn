@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://55oqr8istisd"]
 
-[ext_resource type="Script" uid="uid://b6hpbt3cyeh0b" path="res://old/bitch.gd" id="1_kwk0l"]
-[ext_resource type="Script" uid="uid://b50kvarev63op" path="res://old/bnuuy.gd" id="1_tohci"]
-[ext_resource type="Script" uid="uid://bk4okcty07ctf" path="res://old/ears.gd" id="2_10rrc"]
-[ext_resource type="Script" uid="uid://bv61jl0ww0sq4" path="res://rot_speed_debug.gd" id="3_vrsmd"]
+[ext_resource type="Script" uid="uid://b6hpbt3cyeh0b" path="res://full_sim/bitch.gd" id="1_kwk0l"]
+[ext_resource type="Script" uid="uid://b50kvarev63op" path="res://full_sim/bnuuy.gd" id="1_tohci"]
+[ext_resource type="Script" uid="uid://bk4okcty07ctf" path="res://full_sim/ears.gd" id="2_10rrc"]
+[ext_resource type="Script" uid="uid://bv61jl0ww0sq4" path="res://full_sim/rot_speed_debug.gd" id="3_vrsmd"]
 [ext_resource type="Texture2D" uid="uid://icgoy33lal76" path="res://icon.svg" id="5_duv68"]
-[ext_resource type="Script" uid="uid://k5wm20eyandr" path="res://old/bencher.gd" id="6_20k5k"]
+[ext_resource type="Script" uid="uid://k5wm20eyandr" path="res://full_sim/bencher.gd" id="6_20k5k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vrsmd"]
 
@@ -39,7 +39,7 @@ collision_mask = 2
 monitoring = false
 monitorable = false
 script = ExtResource("2_10rrc")
-compute_koeff = 0.05
+compute_koeff = 0.9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bnuuy/Ears" unique_id=2058204505]
 position = Vector2(52, 0)

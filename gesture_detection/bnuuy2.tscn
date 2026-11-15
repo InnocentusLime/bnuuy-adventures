@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cxletq8otjk6d"]
+
+[ext_resource type="Script" uid="uid://bx3awknuyai2y" path="res://gesture_detection/bnuuy2.gd" id="1_dqehv"]
+[ext_resource type="Texture2D" uid="uid://icgoy33lal76" path="res://icon.svg" id="2_wjjeq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxx8x"]
+
+[node name="BnuuyRoom" type="Node2D" unique_id=818824776]
+
+[node name="Bnuuy" type="CharacterBody2D" parent="." unique_id=1077893659]
+position = Vector2(529, 314)
+script = ExtResource("1_dqehv")
+
+[node name="Ears" type="Node2D" parent="Bnuuy" unique_id=582855449]
+
+[node name="Sprite" type="Sprite2D" parent="Bnuuy/Ears" unique_id=2042501024]
+position = Vector2(80.50001, -0.5000038)
+scale = Vector2(1.2734369, 0.10156248)
+texture = ExtResource("2_wjjeq")
+
+[node name="Tick" type="Timer" parent="Bnuuy" unique_id=275300828]
+wait_time = 0.02
+autostart = true
+
+[node name="SwingDebug" type="Node2D" parent="Bnuuy" unique_id=142380299]
+
+[node name="Start" type="Node2D" parent="Bnuuy/SwingDebug" unique_id=508961342]
+
+[node name="Line" type="Line2D" parent="Bnuuy/SwingDebug/Start" unique_id=1884139883]
+position = Vector2(109, -3.9999938)
+scale = Vector2(12.885225, 0.9)
+points = PackedVector2Array(3.958023, 4.444458, -8.506847, 4)
+
+[node name="End" type="Node2D" parent="Bnuuy/SwingDebug" unique_id=472423565]
+
+[node name="Line" type="Line2D" parent="Bnuuy/SwingDebug/End" unique_id=1100279732]
+position = Vector2(154, -4)
+scale = Vector2(18.25, 1)
+points = PackedVector2Array(0.54794693, 4, -8.506847, 4)
+default_color = Color(1, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bnuuy" unique_id=1930432141]
+shape = SubResource("RectangleShape2D_cxx8x")
+
+[node name="Cooldown" type="Timer" parent="Bnuuy" unique_id=1513526456]
+wait_time = 0.6
+
+[connection signal="timeout" from="Bnuuy/Tick" to="Bnuuy" method="_on_tick"]
+[connection signal="timeout" from="Bnuuy/Cooldown" to="Bnuuy" method="_on_cooldown_timeout"]
