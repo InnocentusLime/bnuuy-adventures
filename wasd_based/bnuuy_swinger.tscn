@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dlt32tviigu1k"]
+
+[ext_resource type="Texture2D" uid="uid://icgoy33lal76" path="res://icon.svg" id="1_fknod"]
+[ext_resource type="Script" uid="uid://cvdvcviogh0i2" path="res://wasd_based/bnuuy.gd" id="1_n3jlk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n3jlk"]
+
+[node name="BnuuySwinger" type="Node2D" unique_id=1418836094]
+
+[node name="Bnuuy" type="CharacterBody2D" parent="." unique_id=1877792543]
+position = Vector2(529, 314)
+script = ExtResource("1_n3jlk")
+
+[node name="Ears" type="Node2D" parent="Bnuuy" unique_id=1190649952]
+
+[node name="Sprite" type="Sprite2D" parent="Bnuuy/Ears" unique_id=1344896661]
+position = Vector2(80.50001, -0.5000038)
+scale = Vector2(1.2734369, 0.10156248)
+texture = ExtResource("1_fknod")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bnuuy" unique_id=289307160]
+shape = SubResource("RectangleShape2D_n3jlk")
+
+[node name="Swing" type="Timer" parent="Bnuuy" unique_id=1538906340]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="timeout" from="Bnuuy/Swing" to="Bnuuy" method="_on_swing_timeout"]
