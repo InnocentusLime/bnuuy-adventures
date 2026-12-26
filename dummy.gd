@@ -1,5 +1,4 @@
-extends Node2D
+extends AnimatableBody2D
 
-func _on_enter(hittable: Node):
-	if hittable.has_method("_on_hit"):
-		hittable.call("_on_hit", self)
+func _on_hit(hitter: Node, dir: Vector2):
+	position += dir*8.0

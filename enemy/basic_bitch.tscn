@@ -1,0 +1,356 @@
+[gd_scene format=3 uid="uid://daoxvfmdv6sa8"]
+
+[ext_resource type="Script" uid="uid://38tg5tpdpb5t" path="res://basic_bitch.gd" id="1_pboq0"]
+[ext_resource type="Texture2D" uid="uid://dfgjuvd1jq32t" path="res://characters/bnuuy.png" id="2_6w0p8"]
+[ext_resource type="AudioStream" uid="uid://bp5om011npsh7" path="res://snd/swing.wav" id="3_gdve1"]
+[ext_resource type="Texture2D" uid="uid://icgoy33lal76" path="res://icon.svg" id="4_6d2gy"]
+[ext_resource type="AudioStream" uid="uid://3ggd3ycfqax1" path="res://snd/8ouch.wav" id="5_svoar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxx8x"]
+size = Vector2(8, 6)
+
+[sub_resource type="Animation" id="Animation_ll00k"]
+resource_name = "AtkL"
+length = 0.33333334
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Swing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.22783896,
+"start_offset": 0.0,
+"stream": ExtResource("3_gdve1")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_gdve1")
+}],
+"times": PackedFloat32Array(0, 0.13333334)
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rot_k")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.07118583, 0.266548),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.3, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:attacking")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="Animation" id="Animation_1xbgb"]
+resource_name = "AtkR"
+length = 0.33333334
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Swing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.22783896,
+"start_offset": 0.0,
+"stream": ExtResource("3_gdve1")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_gdve1")
+}],
+"times": PackedFloat32Array(0, 0.13333334)
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rot_k")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.07118583, 0.266548),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.3, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:attacking")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="Animation" id="Animation_ieyqi"]
+resource_name = "BunStD"
+length = 0.03333666840530932
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_t8gcb"]
+resource_name = "BunStL"
+length = 0.03333666840530932
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_lclgp"]
+resource_name = "BunStR"
+length = 0.03333666840530932
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jmb50"]
+resource_name = "BunStU"
+length = 0.03333666840530932
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_g318l"]
+resource_name = "BunWalkD"
+length = 0.7800129713892936
+loop_mode = 1
+step = 0.13
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.26, 0.39, 0.52, 0.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 5), Vector2i(1, 5), Vector2i(2, 5), Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_s44op"]
+resource_name = "BunWalkL"
+length = 0.7800129713892936
+loop_mode = 1
+step = 0.13
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.26, 0.39, 0.52, 0.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 4), Vector2i(1, 4), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(5, 4)]
+}
+
+[sub_resource type="Animation" id="Animation_87ogv"]
+resource_name = "BunWalkR"
+length = 0.7800129713892936
+loop_mode = 1
+step = 0.13
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.26, 0.39, 0.52, 0.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 7), Vector2i(1, 7), Vector2i(2, 7), Vector2i(3, 7), Vector2i(4, 7), Vector2i(5, 7)]
+}
+
+[sub_resource type="Animation" id="Animation_erogg"]
+resource_name = "BunWalkU"
+length = 0.75
+loop_mode = 1
+step = 0.13
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13344854, 0.26, 0.39, 0.52, 0.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 6), Vector2i(1, 6), Vector2i(2, 6), Vector2i(3, 6), Vector2i(4, 6), Vector2i(5, 6)]
+}
+
+[sub_resource type="Animation" id="Animation_imyr3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rot_k")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:attacking")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g318l"]
+_data = {
+&"AtkL": SubResource("Animation_ll00k"),
+&"AtkR": SubResource("Animation_1xbgb"),
+&"BunStD": SubResource("Animation_ieyqi"),
+&"BunStL": SubResource("Animation_t8gcb"),
+&"BunStR": SubResource("Animation_lclgp"),
+&"BunStU": SubResource("Animation_jmb50"),
+&"BunWalkD": SubResource("Animation_g318l"),
+&"BunWalkL": SubResource("Animation_s44op"),
+&"BunWalkR": SubResource("Animation_87ogv"),
+&"BunWalkU": SubResource("Animation_erogg"),
+&"RESET": SubResource("Animation_imyr3")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmb50"]
+size = Vector2(25.48626, 11.101868)
+
+[node name="BasicBitch" type="CharacterBody2D" unique_id=2043546112]
+collision_layer = 4
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_pboq0")
+
+[node name="Body" type="CollisionShape2D" parent="." unique_id=1980792570]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_cxx8x")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2071909646]
+position = Vector2(-25, -24)
+texture = ExtResource("2_6w0p8")
+centered = false
+hframes = 6
+vframes = 8
+frame = 36
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=657404127]
+libraries/ = SubResource("AnimationLibrary_g318l")
+
+[node name="Swing" type="AudioStreamPlayer2D" parent="." unique_id=984991315]
+pitch_scale = 1.4
+autoplay = true
+
+[node name="SPivot" type="Node2D" parent="." unique_id=1023779091]
+rotation = -1.568311
+
+[node name="Sprite2D" type="Sprite2D" parent="SPivot" unique_id=2021808959]
+position = Vector2(13.267907, 0.4999981)
+scale = Vector2(0.19168605, 0.08593748)
+texture = ExtResource("4_6d2gy")
+
+[node name="AttackBox" type="Area2D" parent="SPivot" unique_id=2052355016]
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+
+[node name="Collider" type="CollisionShape2D" parent="SPivot/AttackBox" unique_id=1772043893]
+position = Vector2(13.25679, -0.05215454)
+shape = SubResource("RectangleShape2D_jmb50")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Ouch" type="AudioStreamPlayer" parent="." unique_id=229945062]
+stream = ExtResource("5_svoar")
+volume_db = -10.785
+
+[node name="Flicker" type="Timer" parent="." unique_id=730567473]
+wait_time = 0.1
+
+[node name="Invince" type="Timer" parent="." unique_id=1024267115]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="animation_finished" from="Animator" to="." method="_on_attack_anim_end"]
+[connection signal="body_entered" from="SPivot/AttackBox" to="." method="_on_something_hit"]
+[connection signal="timeout" from="Flicker" to="." method="_on_flicker_timeout"]
+[connection signal="timeout" from="Invince" to="." method="_on_invince_timeout"]

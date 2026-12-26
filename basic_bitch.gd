@@ -79,7 +79,7 @@ func _physics_process(_delta: float) -> void:
 
 	move_and_slide()
 
-func _on_hit(attacker: Node):
+func _on_hit(attacker: Node, hitdir: Vector2):
 	if not $Invince.is_stopped(): return
 	$Ouch.play()
 	$Invince.start()
@@ -90,7 +90,7 @@ func _on_hit(attacker: Node):
 func _on_something_hit(hittable: Node2D):
 	animator.play("RESET")
 	if hittable.has_method("_on_hit"):
-		hittable.call("_on_hit", self)
+		hittable.call("_on_hit", self, Vector2.UP)
 
 
 func _on_invince_timeout() -> void:
