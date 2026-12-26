@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var rot_k: float
 @export var attacking: bool = false
+@export var hp: int = 3
 
 @onready var swing_pivot: Node2D = $SPivot
 @onready var animator: AnimationPlayer = $Animator 
@@ -41,6 +42,7 @@ func _on_attack_anim_end(anim_name: StringName):
 		attacking = false
 
 func _physics_process(_delta: float) -> void:
+	Global.player_pos = global_position
 	if attacking: attack_box.process_mode = Node.PROCESS_MODE_INHERIT
 	else: attack_box.process_mode = Node.PROCESS_MODE_DISABLED
 	swing_pivot.visible = attacking
@@ -73,7 +75,24 @@ func _physics_process(_delta: float) -> void:
 
 	move_and_slide()
 
+func _on_hit(attacker: Node):
+	if not $Invince.is_stopped(): return
+	$Ouch.play()
+	$Invince.start()
+	$Flicker.start()
+	hp -= 1
+	if hp <= 0: queue_free()
+
 func _on_something_hit(hittable: Node2D):
 	animator.play("RESET")
 	if hittable.has_method("_on_hit"):
 		hittable.call("_on_hit", self)
+
+
+func _on_invince_timeout() -> void:
+	$Flicker.stop()
+	visible = true
+
+
+func _on_flicker_timeout() -> void:
+	visible = not visible

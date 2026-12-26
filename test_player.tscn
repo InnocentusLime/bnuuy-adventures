@@ -6,7 +6,9 @@
 [ext_resource type="Script" uid="uid://bfko6qpxjip1y" path="res://window_manager.gd" id="3_g318l"]
 [ext_resource type="AudioStream" uid="uid://bp5om011npsh7" path="res://snd/swing.wav" id="5_87ogv"]
 [ext_resource type="Texture2D" uid="uid://icgoy33lal76" path="res://icon.svg" id="6_ieyqi"]
+[ext_resource type="AudioStream" uid="uid://3ggd3ycfqax1" path="res://snd/8ouch.wav" id="7_lclgp"]
 [ext_resource type="Script" uid="uid://04g0v0qksmbk" path="res://dummy.gd" id="7_t8gcb"]
+[ext_resource type="Script" uid="uid://38tg5tpdpb5t" path="res://basic_bitch.gd" id="8_jmb50"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_87ogv"]
 texture = ExtResource("2_s44op")
@@ -335,7 +337,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jjp52"]
-size = Vector2(40.972557, 11.101868)
+size = Vector2(39.9999, 11.101868)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmb50"]
+size = Vector2(25.48626, 11.101868)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7x1m2"]
 
@@ -353,6 +358,7 @@ tile_set = SubResource("TileSet_g318l")
 position = Vector2(240, 145)
 collision_layer = 2
 collision_mask = 0
+motion_mode = 1
 script = ExtResource("1_imyr3")
 
 [node name="Body" type="CollisionShape2D" parent="Player" unique_id=1314644259]
@@ -387,9 +393,75 @@ collision_mask = 5
 monitorable = false
 
 [node name="Collider" type="CollisionShape2D" parent="Player/SPivot/AttackBox" unique_id=787110055]
-position = Vector2(20.999939, -0.05219513)
+position = Vector2(20.999954, -0.052246094)
 shape = SubResource("RectangleShape2D_jjp52")
 debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Ouch" type="AudioStreamPlayer" parent="Player" unique_id=1835517511]
+stream = ExtResource("7_lclgp")
+volume_db = -10.785
+
+[node name="Flicker" type="Timer" parent="Player" unique_id=454748102]
+wait_time = 0.1
+
+[node name="Invince" type="Timer" parent="Player" unique_id=664788190]
+wait_time = 2.0
+one_shot = true
+
+[node name="BasicBitch" type="CharacterBody2D" parent="." unique_id=1923877842]
+position = Vector2(153, 73)
+collision_layer = 4
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("8_jmb50")
+
+[node name="Body" type="CollisionShape2D" parent="BasicBitch" unique_id=415328214]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_cxx8x")
+
+[node name="Sprite" type="Sprite2D" parent="BasicBitch" unique_id=913593532]
+position = Vector2(-25, -24)
+texture = ExtResource("1_erogg")
+centered = false
+hframes = 6
+vframes = 8
+frame = 36
+
+[node name="Animator" type="AnimationPlayer" parent="BasicBitch" unique_id=1323508110]
+libraries/ = SubResource("AnimationLibrary_g318l")
+
+[node name="Swing" type="AudioStreamPlayer2D" parent="BasicBitch" unique_id=1590286772]
+pitch_scale = 1.4
+autoplay = true
+
+[node name="SPivot" type="Node2D" parent="BasicBitch" unique_id=1067387272]
+rotation = -1.568311
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicBitch/SPivot" unique_id=810881116]
+position = Vector2(13.267907, 0.4999981)
+scale = Vector2(0.19168605, 0.08593748)
+texture = ExtResource("6_ieyqi")
+
+[node name="AttackBox" type="Area2D" parent="BasicBitch/SPivot" unique_id=2092669564]
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+
+[node name="Collider" type="CollisionShape2D" parent="BasicBitch/SPivot/AttackBox" unique_id=569600768]
+position = Vector2(13.25679, -0.05215454)
+shape = SubResource("RectangleShape2D_jmb50")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Ouch" type="AudioStreamPlayer" parent="BasicBitch" unique_id=1550553169]
+stream = ExtResource("7_lclgp")
+volume_db = -10.785
+
+[node name="Flicker" type="Timer" parent="BasicBitch" unique_id=1876626200]
+wait_time = 0.1
+
+[node name="Invince" type="Timer" parent="BasicBitch" unique_id=820069606]
+wait_time = 2.0
+one_shot = true
 
 [node name="Dummy" type="AnimatableBody2D" parent="." unique_id=648405683]
 position = Vector2(243, 58)
@@ -405,5 +477,27 @@ texture = ExtResource("6_ieyqi")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy" unique_id=1689903173]
 shape = SubResource("RectangleShape2D_7x1m2")
 
+[node name="Hitter" type="Area2D" parent="." unique_id=780320302]
+position = Vector2(209, 58)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("7_t8gcb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Hitter" unique_id=1184774710]
+position = Vector2(1.9073486e-06, 0)
+scale = Vector2(0.15625, 0.15624999)
+texture = ExtResource("6_ieyqi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitter" unique_id=134648101]
+shape = SubResource("RectangleShape2D_7x1m2")
+
 [connection signal="animation_finished" from="Player/Animator" to="Player" method="_on_attack_anim_end"]
 [connection signal="body_entered" from="Player/SPivot/AttackBox" to="Player" method="_on_something_hit"]
+[connection signal="timeout" from="Player/Flicker" to="Player" method="_on_flicker_timeout"]
+[connection signal="timeout" from="Player/Invince" to="Player" method="_on_invince_timeout"]
+[connection signal="animation_finished" from="BasicBitch/Animator" to="BasicBitch" method="_on_attack_anim_end"]
+[connection signal="body_entered" from="BasicBitch/SPivot/AttackBox" to="BasicBitch" method="_on_something_hit"]
+[connection signal="timeout" from="BasicBitch/Flicker" to="BasicBitch" method="_on_flicker_timeout"]
+[connection signal="timeout" from="BasicBitch/Invince" to="BasicBitch" method="_on_invince_timeout"]
+[connection signal="body_entered" from="Hitter" to="Hitter" method="_on_enter"]
