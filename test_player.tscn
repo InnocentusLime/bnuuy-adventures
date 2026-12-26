@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bfko6qpxjip1y" path="res://window_manager.gd" id="3_g318l"]
 [ext_resource type="AudioStream" uid="uid://bp5om011npsh7" path="res://snd/swing.wav" id="5_87ogv"]
 [ext_resource type="Texture2D" uid="uid://icgoy33lal76" path="res://icon.svg" id="6_ieyqi"]
+[ext_resource type="Script" uid="uid://04g0v0qksmbk" path="res://dummy.gd" id="7_t8gcb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_87ogv"]
 texture = ExtResource("2_s44op")
@@ -333,7 +334,13 @@ _data = {
 &"RESET": SubResource("Animation_imyr3")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjp52"]
+size = Vector2(40.972557, 11.101868)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7x1m2"]
+
 [node name="TestPlayer" type="Node2D" unique_id=1693344385]
+metadata/_edit_vertical_guides_ = [-102.0]
 
 [node name="WindowManager" type="Node" parent="." unique_id=1930503930]
 script = ExtResource("3_g318l")
@@ -344,6 +351,8 @@ tile_set = SubResource("TileSet_g318l")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2035446650]
 position = Vector2(240, 145)
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_imyr3")
 
 [node name="Body" type="CollisionShape2D" parent="Player" unique_id=1314644259]
@@ -372,4 +381,29 @@ position = Vector2(21.499996, 0.4999981)
 scale = Vector2(0.32031244, 0.08593748)
 texture = ExtResource("6_ieyqi")
 
+[node name="AttackBox" type="Area2D" parent="Player/SPivot" unique_id=1907442717]
+collision_layer = 0
+collision_mask = 5
+monitorable = false
+
+[node name="Collider" type="CollisionShape2D" parent="Player/SPivot/AttackBox" unique_id=787110055]
+position = Vector2(20.999939, -0.05219513)
+shape = SubResource("RectangleShape2D_jjp52")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Dummy" type="AnimatableBody2D" parent="." unique_id=648405683]
+position = Vector2(243, 58)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("7_t8gcb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Dummy" unique_id=194473214]
+position = Vector2(1.9073486e-06, 0)
+scale = Vector2(0.15625, 0.15624999)
+texture = ExtResource("6_ieyqi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummy" unique_id=1689903173]
+shape = SubResource("RectangleShape2D_7x1m2")
+
 [connection signal="animation_finished" from="Player/Animator" to="Player" method="_on_attack_anim_end"]
+[connection signal="body_entered" from="Player/SPivot/AttackBox" to="Player" method="_on_something_hit"]

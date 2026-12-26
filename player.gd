@@ -5,6 +5,7 @@ extends CharacterBody2D
 
 @onready var swing_pivot: Node2D = $SPivot
 @onready var animator: AnimationPlayer = $Animator 
+@onready var attack_box: Area2D = $SPivot/AttackBox
 
 var swing_dir: Vector2 = Vector2.UP
 var swing_left: bool = false
@@ -40,8 +41,10 @@ func _on_attack_anim_end(anim_name: StringName):
 		attacking = false
 
 func _physics_process(_delta: float) -> void:
+	if attacking: attack_box.process_mode = Node.PROCESS_MODE_INHERIT
+	else: attack_box.process_mode = Node.PROCESS_MODE_DISABLED
 	swing_pivot.visible = attacking
-	if attacking: 
+	if attacking:
 		if swing_left: swing_pivot.rotation = (-swing_dir).rotated(rot_k * PI).angle()
 		else: swing_pivot.rotation = (-swing_dir).rotated(-rot_k * PI).angle()
 		return
@@ -69,3 +72,8 @@ func _physics_process(_delta: float) -> void:
 		animator.play(sAnims[last_dir])
 
 	move_and_slide()
+
+func _on_something_hit(hittable: Node2D):
+	animator.play("RESET")
+	if hittable.has_method("_on_hit"):
+		hittable.call("_on_hit", self)
