@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://balykeb20hmgt" path="res://dummy.gd" id="7_t8gcb"]
 [ext_resource type="PackedScene" uid="uid://daoxvfmdv6sa8" path="res://enemy/basic_bitch.tscn" id="8_jmb50"]
 [ext_resource type="Script" uid="uid://04g0v0qksmbk" path="res://hitter.gd" id="10_ll00k"]
+[ext_resource type="Script" uid="uid://c8saq7i5g5tjw" path="res://dasher.gd" id="11_1xbgb"]
+[ext_resource type="AudioStream" uid="uid://cy4fa34y8ih6" path="res://snd/drump.wav" id="12_bjnjf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_87ogv"]
 texture = ExtResource("2_s44op")
@@ -85,7 +87,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.07118583, 0.266548),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, -0.3, 1.0]
+"values": [0.0, -0.3, 1.3]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -132,7 +134,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.07118583, 0.266548),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, -0.3, 1.0]
+"values": [0.0, -0.3, 1.3]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -342,6 +344,11 @@ size = Vector2(39.9999, 11.101868)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7x1m2"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gg77n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjnjf"]
+size = Vector2(25.999998, 25)
+
 [node name="TestPlayer" type="Node2D" unique_id=1693344385]
 metadata/_edit_vertical_guides_ = [-102.0]
 
@@ -397,7 +404,7 @@ debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="Ouch" type="AudioStreamPlayer" parent="Player" unique_id=1835517511]
 stream = ExtResource("7_lclgp")
-volume_db = -10.785
+volume_db = -3.852
 
 [node name="Flicker" type="Timer" parent="Player" unique_id=454748102]
 wait_time = 0.1
@@ -439,8 +446,52 @@ texture = ExtResource("6_ieyqi")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitter" unique_id=134648101]
 shape = SubResource("RectangleShape2D_7x1m2")
 
+[node name="Dasher" type="CharacterBody2D" parent="." unique_id=113767358]
+position = Vector2(167, 136)
+collision_layer = 4
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("11_1xbgb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dasher" unique_id=248465504]
+shape = SubResource("RectangleShape2D_gg77n")
+
+[node name="Sprite2D" type="Sprite2D" parent="Dasher" unique_id=617691583]
+position = Vector2(-0.49999416, 9.149313e-06)
+scale = Vector2(0.16406254, 0.15625009)
+texture = ExtResource("6_ieyqi")
+
+[node name="Windup" type="Timer" parent="Dasher" unique_id=177074405]
+wait_time = 0.4
+one_shot = true
+autostart = true
+
+[node name="Dash" type="Timer" parent="Dasher" unique_id=775000944]
+wait_time = 0.2
+one_shot = true
+
+[node name="Cooldown" type="Timer" parent="Dasher" unique_id=1225008119]
+one_shot = true
+
+[node name="SndWindup" type="AudioStreamPlayer2D" parent="Dasher" unique_id=386198504]
+stream = ExtResource("12_bjnjf")
+
+[node name="AttackBox" type="Area2D" parent="Dasher" unique_id=857474650]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Collider" type="CollisionShape2D" parent="Dasher/AttackBox" unique_id=527742890]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_bjnjf")
+debug_color = Color(1, 0, 0, 0.41960785)
+
 [connection signal="animation_finished" from="Player/Animator" to="Player" method="_on_attack_anim_end"]
 [connection signal="body_entered" from="Player/SPivot/AttackBox" to="Player" method="_on_something_hit"]
 [connection signal="timeout" from="Player/Flicker" to="Player" method="_on_flicker_timeout"]
 [connection signal="timeout" from="Player/Invince" to="Player" method="_on_invince_timeout"]
 [connection signal="body_entered" from="Hitter" to="Hitter" method="_on_enter"]
+[connection signal="timeout" from="Dasher/Windup" to="Dasher" method="_on_windup_over"]
+[connection signal="timeout" from="Dasher/Dash" to="Dasher" method="_on_dash_over"]
+[connection signal="timeout" from="Dasher/Cooldown" to="Dasher" method="_on_cooldown_over"]
+[connection signal="body_entered" from="Dasher/AttackBox" to="Dasher" method="_on_bump"]
